@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-4 mt-5">
+            <div class="card card-body">
+                <!-- Formulario para crear una nueva tarea -->
+                <form action="{% url 'create_task' %}" method="POST">
+                    <h1 class="text-center mb-3">Create Task</h1>
+                    
+                    <!-- Muestra errores si los datos no son válidos -->
+                    <p class="text-danger">{{error}}</p>
+                    
+                    {% csrf_token %}
+                    
+                    <!-- Genera los campos del formulario basados en forms.py -->
+                    {{form.as_p}}
+                    
+                    <button class="btn btn-primary w-100">Save</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

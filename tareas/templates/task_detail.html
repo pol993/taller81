@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-4 mt-5">
+            <div class="card card-body">
+                <!-- Título de la tarea actual -->
+                <h1 class="text-center mb-3">{{ task.title }}</h1>
+                
+                <!-- Mensaje de error en caso de validación fallida -->
+                <p class="text-danger">{{error}}</p>
+                
+                <!-- Formulario de Actualización: Permite editar título, descripción e importancia -->
+                <form method="POST">
+                    {% csrf_token %}
+                    {{form.as_p}}
+                    <button class="btn btn-primary w-100 mb-2">Update</button>
+                </form>
+
+                <!-- Botones de Acción: Completar y Borrar -->
+                <div class="d-flex justify-content-between mt-3">
+                    <!-- Formulario para marcar la tarea como completada -->
+                    <form action="{% url 'complete_task' task.id %}" method="POST" class="w-50 me-1">
+                        {% csrf_token %}
+                        <button class="btn btn-success w-100">Complete</button>
+                    </form>
+                    
+                    <!-- Formulario para eliminar la tarea definitivamente -->
+                    <form action="{% url 'delete_task' task.id %}" method="POST" class="w-50 ms-1">
+                        {% csrf_token %}
+                        <button class="btn btn-danger w-100">Delete</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

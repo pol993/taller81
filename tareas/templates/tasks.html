@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<main class="container py-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="text-center mb-4">Tasks</h1>
+            <div class="list-group">
+                {% for task in tasks %}
+                    <a href="{% url 'task_detail' task.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1">{{ task.title }}</h5>
+                            <p class="mb-1">{{ task.description }}</p>
+                            {% if task.datecompleted %}
+                                <small class="text-success">Completed: {{ task.datecompleted|date:"M j, Y, g:i a" }}</small>
+                            {% endif %}
+                        </div>
+                        {% if task.important %}
+                            <span class="badge bg-danger rounded-pill">Important</span>
+                        {% endif %}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
